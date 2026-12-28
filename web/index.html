@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Export Payment-Terms &amp; Buyer-Risk Advisor · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Payment-Terms Advisor <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your data is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Exports · India and the Philippines</p>
+    <h1>What payment terms should you accept from this buyer?</h1>
+    <p class="lede">Advance, a confirmed or unconfirmed letter of credit, D/P, D/A or open account. Each factor below (the buyer's country, the buyer's record, the money at risk, and for Indian exporters the FEMA realisation rules) sets the riskiest method it allows. The advice is the safest of those, with every reason and what it rests on.</p>
+    <div class="who">
+      <span class="pill">Exporters negotiating with a new overseas buyer</span>
+      <span class="pill reg">UCP 600 · FEMA 23(R)/2026-RB · ECGC (your policy's figures)</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="assess" aria-pressed="true">Assess a deal</button>
+    <button type="button" data-tab="countries" aria-pressed="false">Country ratings</button>
+    <button type="button" data-tab="memos" aria-pressed="false">Saved memos</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Policy &amp; rules</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── assess ───────── -->
+  <section class="card panel" id="panel-assess">
+    <h2>The deal</h2>
+    <p class="hint">Every question needs an answer. A blank is refused rather than read as "no" or "nought", because a blank read that way makes the deal look safer than it is.</p>
+    <form id="deal-form" autocomplete="off" novalidate>
+      <h3 class="sub">You and the buyer</h3>
+      <div class="row2">
+        <div class="field">
+          <label for="d-market">You export from</label>
+          <select id="d-market" name="market">
+            <option value="">Choose</option>
+            <option value="IN">India</option>
+            <option value="PH">The Philippines</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="d-buyer">Buyer <span class="hint">for your memo only</span></label>
+          <div class="inp"><input type="text" id="d-buyer" name="buyer" placeholder="Buyer's company name"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="d-country">Buyer's country <span class="hint">from your rating table</span></label>
+          <select id="d-country" name="countryCode"></select>
+        </div>
+        <div class="field">
+          <label for="d-currency">Invoice currency</label>
+          <select id="d-currency" name="currency"></select>
+        </div>
+      </div>
+      <p class="note" id="country-note"></p>
+
+      <h3 class="sub">Money at risk <span class="hint">all in the invoice currency</span></h3>
+      <div class="row3">
+        <div class="field">
+          <label for="d-value">This order's value</label>
+          <div class="inp"><input type="text" inputmode="decimal" id="d-value" name="orderValue" placeholder="e.g. 25,000.00"></div>
+        </div>
+        <div class="field">
+          <label for="d-owed">Already owed by this buyer <span class="hint">0 if none</span></label>
+          <div class="inp"><input type="text" inputmode="decimal" id="d-owed" name="outstanding" placeholder="0"></div>
+        </div>
+        <div class="field">
+          <label for="d-loss">Most you could lose on this buyer</label>
+          <div class="inp"><input type="text" inputmode="decimal" id="d-loss" name="affordableLoss" placeholder="and still stay in business"></div>
+        </div>
+      </div>
+      <p class="hint">Commas only to group thousands (1,00,000 or 100,000), a full stop for decimals. Anything else is refused, never guessed.</p>
+
+      <h3 class="sub">The buyer's record with you</h3>
+      <div class="row2">
+        <div class="field">
+          <label for="d-ontime">Earlier orders paid on time <span class="hint">0 for a first order</span></label>
+          <div class="inp"><input type="number" id="d-ontime" name="ordersOnTime" min="0" step="1" placeholder="0"></div>
+        </div>
+        <div class="field">
+          <label for="d-late">Ever paid late or disputed a payment?</label>
+          <select id="d-late" name="lateOrDispute">
+            <option value="">Choose</option><option value="no">No</option><option value="yes">Yes</option>
+          </select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="d-report">Credit report on the buyer</label>
+          <select id="d-report" name="creditReport">
+            <option value="">Choose</option>
+            <option value="none">None</option>
+            <option value="satisfactory">Obtained, satisfactory</option>
+            <option value="adverse">Obtained, adverse</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="d-custom">Made to this buyer's order? <span class="hint">hard to sell to anyone else</span></label>
+          <select id="d-custom" name="customGoods">
+            <option value="">Choose</option><option value="no">No</option><option value="yes">Yes</option>
+          </select>
+        </div>
+      </div>
+
+      <h3 class="sub">Timing</h3>
+      <div class="row2">
+        <div class="field">
+          <label for="d-days">Days from shipment until the buyer pays <span class="hint">what they ask for; 0 at sight</span></label>
+          <div class="inp has-suf"><input type="number" id="d-days" name="creditDays" min="0" step="1" placeholder="90"><span class="suf">days</span></div>
+        </div>
+        <div class="field in-only">
+          <label for="d-kind">What you export</label>
+          <select id="d-kind" name="exportKind">
+            <option value="">Choose</option>
+            <option value="goods">Goods, shipped to the buyer</option>
+            <option value="goods-warehouse">Goods, to a warehouse abroad</option>
+            <option value="services">Services</option>
+          </select>
+        </div>
+      </div>
+      <p class="hint">If the buyer's days run from arrival or sight rather than shipment, add the transit time.</p>
+      <div class="row2">
+        <div class="field">
+          <label for="d-start"><span id="start-label">Planned shipment date</span> <span class="hint" id="start-hint">needed for India, and for an LC</span></label>
+          <div class="inp"><input type="date" id="d-start" name="startDate"></div>
+        </div>
+        <div class="field in-only">
+          <label for="d-inr">Invoiced or settled in Indian rupees?</label>
+          <select id="d-inr" name="inr">
+            <option value="">Choose</option><option value="no">No</option><option value="yes">Yes</option>
+          </select>
+        </div>
+      </div>
+      <div class="row2 in-only">
+        <div class="field">
+          <label for="d-ext">Bank's extended realisation date <span class="hint">only if your bank granted one</span></label>
+          <div class="inp"><input type="date" id="d-ext" name="extendedTo"></div>
+        </div>
+        <div class="field">
+          <label for="d-overdue">Any export money unrealised over a year past its due date?</label>
+          <select id="d-overdue" name="overdue1yr">
+            <option value="">Choose</option><option value="no">No</option><option value="yes">Yes</option>
+          </select>
+        </div>
+      </div>
+
+      <h3 class="sub">Credit insurance</h3>
+      <div class="row3">
+        <div class="field">
+          <label for="d-cover">Insured, with a limit on this buyer?</label>
+          <select id="d-cover" name="hasCover">
+            <option value="">Choose</option><option value="no">No</option><option value="yes">Yes</option>
+          </select>
+        </div>
+        <div class="field cover-only">
+          <label for="d-limit">Limit approved on this buyer</label>
+          <div class="inp"><input type="text" inputmode="decimal" id="d-limit" name="coverLimit" placeholder="from the insurer's approval"></div>
+        </div>
+        <div class="field cover-only">
+          <label for="d-pct">Share of a loss the policy pays</label>
+          <div class="inp has-suf"><input type="text" inputmode="decimal" id="d-pct" name="coverPercent" placeholder="from your policy"><span class="suf">%</span></div>
+        </div>
+      </div>
+      <p class="hint cover-only">This tool holds no ECGC or insurer figure. Type the ones in your own policy and buyer-limit approval.</p>
+
+      <h3 class="sub">A draft letter of credit</h3>
+      <div class="field">
+        <label for="d-haslc">Is there a draft LC to check against what you can do?</label>
+        <select id="d-haslc" name="hasLC">
+          <option value="">Choose</option><option value="no">No</option><option value="yes">Yes</option>
+        </select>
+      </div>
+      <div class="lc-only">
+        <div class="row2">
+          <div class="field">
+            <label for="d-lcship">Latest shipment date in the LC</label>
+            <div class="inp"><input type="date" id="d-lcship" name="lcLatestShip"></div>
+          </div>
+          <div class="field">
+            <label for="d-lcexp">LC expiry date</label>
+            <div class="inp"><input type="date" id="d-lcexp" name="lcExpiry"></div>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="d-lcpres">Presentation period in the LC <span class="hint">blank if it states none (then 21 days, UCP 600 art. 14(c))</span></label>
+            <div class="inp has-suf"><input type="number" id="d-lcpres" name="lcPresentation" min="0" step="1"><span class="suf">days</span></div>
+          </div>
+          <div class="field">
+            <label for="d-lcdocs">Days after shipment you need to get every document to your bank</label>
+            <div class="inp has-suf"><input type="number" id="d-lcdocs" name="lcDocsDays" min="0" step="1" placeholder="10"><span class="suf">days</span></div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="d-lcbuyer">Does it ask for a document only the buyer or its nominee can issue?</label>
+          <select id="d-lcbuyer" name="lcBuyerDoc">
+            <option value="">Choose</option><option value="no">No</option><option value="yes">Yes</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Assess these terms</button>
+        <button class="btn ghost" type="button" id="save-memo">Save as a memo</button>
+        <button class="btn ghost" type="button" id="print-advice">Print</button>
+        <button class="btn ghost" type="reset">Clear the form</button>
+      </div>
+    </form>
+    <div id="problems"></div>
+    <div id="advice"></div>
+  </section>
+
+  <!-- ───────── countries ───────── -->
+  <section class="card panel" id="panel-countries" hidden>
+    <h2>Your country-risk table</h2>
+    <p class="hint">This tool ships no country ratings. A rating changes several times a year and a remembered one would look authoritative and be wrong. Copy each from a source you can name, such as the OECD country risk classification (categories 0 to 7, 7 the riskiest) or your ECGC or bank country list, with the date you read it. A buyer in a country that is not here, or has no rating, is judged as a poorly rated country until you add one.</p>
+    <form id="country-form" autocomplete="off" novalidate>
+      <div class="row2">
+        <div class="field">
+          <label for="c-code">Two-letter ISO code</label>
+          <div class="inp"><input type="text" id="c-code" maxlength="2" placeholder="AE"></div>
+        </div>
+        <div class="field">
+          <label for="c-name">Country name</label>
+          <div class="inp"><input type="text" id="c-name" placeholder="United Arab Emirates"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="c-rating">Rating</label>
+          <select id="c-rating">
+            <option value="">No rating yet</option>
+            <option value="hi">High income OECD or euro area (OECD does not classify; judged as 0)</option>
+            <option value="0">OECD category 0</option>
+            <option value="1">OECD category 1</option>
+            <option value="2">OECD category 2</option>
+            <option value="3">OECD category 3</option>
+            <option value="4">OECD category 4</option>
+            <option value="5">OECD category 5</option>
+            <option value="6">OECD category 6</option>
+            <option value="7">OECD category 7</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="c-asof">Date you read it</label>
+          <div class="inp"><input type="date" id="c-asof"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="c-source">Source <span class="hint">which list, and which edition</span></label>
+        <div class="inp"><input type="text" id="c-source" placeholder="OECD country risk classification, list valid from …"></div>
+      </div>
+      <div class="toggles">
+        <label for="c-restricted"><input type="checkbox" id="c-restricted"> Restricted: screen before any deal (sanctions, insurer or bank list)</label>
+      </div>
+      <div class="field">
+        <label for="c-note">Note <span class="hint">optional</span></label>
+        <div class="inp"><input type="text" id="c-note"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save this country</button>
+        <button class="btn ghost" type="reset">Clear</button>
+      </div>
+    </form>
+    <div id="country-result"></div>
+    <h3 class="sub">In your table</h3>
+    <div id="country-list"></div>
+  </section>
+
+  <!-- ───────── memos ───────── -->
+  <section class="card panel" id="panel-memos" hidden>
+    <h2>Saved memos</h2>
+    <p class="hint">A memo keeps the deal, the country's rating and your policy exactly as they were when you saved it. Changing a rating or the policy later does not change an old memo; assess the deal again to see today's answer.</p>
+    <div id="memo-list"></div>
+    <div id="memo-view"></div>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Your policy</h2>
+    <p class="hint">These limits are this tool's starting convention. No authority sets them. Change them to your own appetite for risk. Each saved memo keeps a copy of the policy it was judged under.</p>
+    <h3 class="sub">Riskiest method allowed for each country rating</h3>
+    <div class="ceilings" id="policy-ceilings"></div>
+    <div class="row3">
+      <div class="field">
+        <label for="p-repeat">Orders paid on time before a buyer is established</label>
+        <div class="inp"><input type="number" id="p-repeat" min="1" max="100" step="1"></div>
+      </div>
+      <div class="field">
+        <label for="p-adv">Part advance for made-to-order goods or a first order</label>
+        <div class="inp has-suf"><input type="text" inputmode="decimal" id="p-adv"><span class="suf">%</span></div>
+      </div>
+      <div class="field">
+        <label for="p-stale">Flag a rating older than</label>
+        <div class="inp has-suf"><input type="number" id="p-stale" min="1" max="3650" step="1"><span class="suf">days</span></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="policy-save">Save the policy</button>
+      <button class="btn ghost" type="button" id="policy-reset">Back to the starting convention</button>
+    </div>
+
+    <h3 class="sub">The rules this tool applies</h3>
+    <ul class="rules">
+      <li><span class="basis law">Law</span> <strong>FEMA 23(R)/2026-RB, regulation 5(1)</strong>: export value realised within 9 months of the shipment date (goods), the invoice date (services) or the date of sale (goods sent to a warehouse abroad); 12 months if invoiced or settled in Indian rupees; your bank may extend. In force from 1 October 2026. Exports before then use older periods from secondary sources, marked as such.</li>
+      <li><span class="basis law">Law</span> <strong>Regulation 13</strong>: proceeds unrealised more than a year past their due or extended date mean further exports only against full advance or an irrevocable LC.</li>
+      <li><span class="basis law">Law</span> <strong>Regulation 10(1)</strong>: an advance and the export realisation go through the same authorised dealer bank.</li>
+      <li><span class="basis ucp600">UCP 600</span> <strong>ICC Uniform Customs and Practice for Documentary Credits, 2007 revision</strong>: art. 3 (a credit is irrevocable even if it does not say so), art. 6(d)(i) (it must state an expiry date), arts. 7 and 8 (issuing and confirming bank undertakings), art. 14(c) (21 days after shipment to present, never after expiry, unless the credit says otherwise). UCP 600 applies only when the credit says it is subject to it.</li>
+      <li><span class="basis convention">Not checked</span> ECGC cover percentages, premiums and claim waiting periods, and BSP foreign-exchange rules for Philippine exporters. You type the insurance figures from your own policy.</li>
+    </ul>
+    <pre tabindex="0" id="sources"></pre>
+
+    <h3 class="sub">Other Open MSME tools for exporters</h3>
+    <p class="hint">Plain text to copy into your browser. This tool makes no outbound request.</p>
+    <pre tabindex="0">LC Discrepancy Pre-Checker (UCP 600)    https://sreenivas-sadhu-prabhakara.github.io/lc-discrepancy-pre-checker-ucp/
+Export Proceeds Radar (EDPMS/eBRC)      https://sreenivas-sadhu-prabhakara.github.io/export-proceeds-radar-edpms-ebrc/
+Denied-Party &amp; Sanctions Screener       https://sreenivas-sadhu-prabhakara.github.io/denied-party-sanctions-screener/
+Incoterms 2020 Explorer                 https://sreenivas-sadhu-prabhakara.github.io/incoterms-2020-explorer-clause-writer/
+Export Price Builder (EXW to DDP)       https://sreenivas-sadhu-prabhakara.github.io/export-price-builder/</pre>
+
+    <h3 class="sub">Where your data lives</h3>
+    <p class="hint">One JSON file on this machine, readable only by your user account. It holds buyer names, order values and what buyers owe you. Back it up by copying it.</p>
+    <pre tabindex="0" id="data-file-full"></pre>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>Not credit or legal advice, and not a compliance check. No network access. Your data stays on this machine.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+/export-payment-terms-buyer-risk-advisor
+*-data.json
+*-data.json.tmp-*
+.tmp/
+.DS_Store
+*.swp

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Export Payment-Terms &amp; Buyer-Risk Advisor · Open MSME</title>
+<meta name="description" content="A free, offline tool that helps Indian and Philippine exporters choose payment terms for an overseas buyer (advance, confirmed or unconfirmed LC, D/P, D/A or open account), with every reason shown, the FEMA realisation deadline checked, and a draft LC checked against what you can actually do.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Payment-Terms Advisor <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Exports · India and the Philippines</p>
+    <h1>Export payment-terms and buyer-risk advisor</h1>
+    <p class="lede">Small exporters get burned two ways: open account to a buyer nobody checked, and a letter of credit whose dates or documents they could never meet. This tool takes a deal (the buyer's country, the order value, what the buyer already owes, the relationship) and says which payment method to insist on, why, and what else to put in place.</p>
+    <div class="who">
+      <span class="pill">Exporters negotiating terms with a new overseas buyer</span>
+      <span class="pill reg">UCP 600 · FEMA 23(R)/2026-RB regs. 5, 10, 13 · ECGC (your policy's figures)</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>Payment methods run from safest to riskiest for you: <strong>full advance</strong>, a <strong>confirmed irrevocable LC</strong>, an <strong>unconfirmed irrevocable LC</strong>, <strong>documents against payment (D/P)</strong>, <strong>documents against acceptance (D/A)</strong>, <strong>open account</strong>. Each factor of the deal sets the riskiest method it will allow:</p>
+    <ul>
+      <li><strong>The buyer's country</strong>, from your own country-risk table (OECD categories 0 to 7). The tool ships no ratings. A country you have not rated is judged like a poorly rated one, and is flagged.</li>
+      <li><strong>The buyer's record</strong>: orders paid on time, any late payment or dispute, a credit report.</li>
+      <li><strong>The money at risk</strong>: what the buyer already owes plus this order. Credit insurance counts only up to the limit the insurer approved on this buyer, times the share of a loss your policy pays. That is set against the most you could lose and stay in business.</li>
+      <li><strong>For an Indian exporter, FEMA</strong>: if any export money is unrealised more than a year past its due date, only full advance or an irrevocable LC is allowed.</li>
+    </ul>
+    <p>The advice is the <strong>safest of those limits</strong>. Every limit is shown with its reason and what it rests on: <em>law</em>, <em>UCP 600</em>, <em>your figures</em>, or <em>this tool's convention</em>. The one that decides is marked. Then it checks two things that stop a deal outright:</p>
+    <ul>
+      <li><strong>The tenor against the realisation deadline</strong> (India). If the days the buyer asks for put payment after the FEMA deadline, the tool says so, gives the longest tenor that fits, and asks for your bank's extension date if you have one.</li>
+      <li><strong>A draft LC against what you can do.</strong> Can you ship by the latest shipment date? Can you get every document to your bank before the presentation period (21 days under UCP 600 art. 14(c) if the LC states none) or the expiry, whichever comes first? Does it call for a document only the buyer can issue?</li>
+    </ul>
+    <p>It suggests a part advance for made-to-order goods or a first order, confirmation where the country calls for it, and ECGC or credit-insurance cover before giving credit. You can save the result as a memo. A memo keeps the country rating and your policy as they stood, so a later change cannot rewrite it.</p>
+
+    <h2>A worked example (made up)</h2>
+    <p>The figures below are invented to show the arithmetic. Do not copy them: the country rating, especially, must come from the current list.</p>
+    <p>An Indian exporter has a first order from a buyer in a country they have rated OECD category 2. The order is USD 48,500.00 and the goods are made to order. The buyer owes nothing yet and has a satisfactory credit report. The buyer asks to pay 120 days after shipment. Shipment is planned for 10 February 2027, invoiced in US dollars. The exporter holds credit insurance with a USD 40,000.00 limit on this buyer and 90% cover, and could survive losing USD 20,000.00.</p>
+    <ul>
+      <li>Country, category 2: at most D/A (the starting policy).</li>
+      <li>Buyer, a first order with a satisfactory report: at most D/P. <strong>This one decides.</strong></li>
+      <li>Exposure: 0 + 48,500.00 = 48,500.00. Insured part = 90% × the lower of 48,500.00 and 40,000.00 = 36,000.00. Uninsured = 12,500.00, within 20,000.00, so this factor allows open account. The tool also warns that the 8,500.00 above the limit is not insured at all.</li>
+      <li>FEMA: 10 February 2027 + 9 months = <strong>10 November 2027</strong>. The buyer's 120 days put payment on 10 June 2027, inside the deadline. The longest tenor that fits is 273 days.</li>
+      <li>Part advance, 30% rounded up: 14,550.00, and the balance of 33,950.00 by D/P.</li>
+      <li>Advice: <strong>documents against payment</strong>, with a warning that D/P gives the 120 days asked for only if they are offered under a usance LC instead.</li>
+    </ul>
+
+    <h2>The rules it implements</h2>
+    <h3>FEMA realisation period (India)</h3>
+    <p><strong>Foreign Exchange Management (Export and Import of Goods and Services) Regulations, 2026, Notification No. FEMA 23(R)/2026-RB</strong>, in force from 1 October 2026 and amended to 2 November 2026. <strong>Regulation 5(1)</strong>: the full export value must be realised within <strong>nine months</strong> from the date of shipment (goods), the date of invoice (services) or the date of sale (goods sent to a warehouse abroad). The proviso sets <strong>twelve months</strong> where the export is invoiced or settled in Indian rupees, and lets the authorised dealer bank extend the period. The January 2026 text said 15 and 18 months, but it was cut back before it started, and this tool never prints either figure for an export from 1 October 2026. For earlier exports it uses older periods taken from secondary sources only, and says so.</p>
+    <p><strong>Regulation 13</strong>: export proceeds unrealised beyond one year from the due date (or extended date) mean further exports only against full advance or an irrevocable letter of credit. <strong>Regulation 10(1)</strong>: an advance received for an export, and the realisation, go through the same authorised dealer bank.</p>
+    <h3>UCP 600</h3>
+    <p><strong>ICC Uniform Customs and Practice for Documentary Credits, 2007 revision (ICC Publication No. 600)</strong>, which applies when the credit says it is subject to it. Art. 3: a credit is irrevocable even if it does not say so. Art. 6(d)(i): a credit must state an expiry date for presentation. Arts. 7 and 8: the issuing bank's and the confirming bank's undertakings. Art. 14(c): a presentation with an original transport document must be made no later than 21 calendar days after shipment, and never later than the expiry date. A credit may set its own period.</p>
+    <h3>What is this tool's convention, not a rule</h3>
+    <p>The limit for each country rating, the number of on-time orders that make a buyer established, the 30% part advance, and the 180 days after which a rating is flagged as old. All of them are editable. The treatment of a buyer-issued document in an LC as a deal-stopper is also the tool's own view, and is labelled as such.</p>
+    <h3>What it does not hold</h3>
+    <p>No country ratings, no ECGC cover percentages, premiums or claim waiting periods, and no BSP foreign-exchange rules for Philippine exporters. We could not confirm the current BSP manual text. You type the insurance figures from your own policy, and ask your bank about BSP.</p>
+
+    <h2>How to run it</h2>
+    <p>Go 1.25 or later, nothing else. It listens on your own machine only and keeps everything in one JSON file.</p>
+<pre tabindex="0">git clone https://github.com/sreenivas-sadhu-prabhakara/export-payment-terms-buyer-risk-advisor
+cd export-payment-terms-buyer-risk-advisor
+go run . -addr 127.0.0.1:8080 -data ./export-payment-terms-buyer-risk-advisor-data.json
+# then open http://127.0.0.1:8080</pre>
+
+    <h2>Related tools</h2>
+    <ul>
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/lc-discrepancy-pre-checker-ucp/">LC Discrepancy Pre-Checker (UCP 600)</a>: check the documents themselves before you present.</li>
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/export-proceeds-radar-edpms-ebrc/">Export Proceeds Radar (EDPMS/eBRC)</a>: track realisation after you ship.</li>
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/denied-party-sanctions-screener/">Denied-Party &amp; Sanctions Screener</a>: screen the buyer before any terms.</li>
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/incoterms-2020-explorer-clause-writer/">Incoterms 2020 Explorer</a> and <a href="https://sreenivas-sadhu-prabhakara.github.io/export-price-builder/">Export Price Builder</a>.</li>
+    </ul>
+
+    <div class="note">
+      <p>This is a decision aid built from your own figures, your own country table and an editable policy. It is not credit, legal or foreign-exchange advice. It does not make a deal compliant with FEMA, UCP 600 or anything else, and it is connected to no bank, insurer or government system. Confirm the terms with your bank, and the cover with ECGC or your insurer, before you agree them.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
