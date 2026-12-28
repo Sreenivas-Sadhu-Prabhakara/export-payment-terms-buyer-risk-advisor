@@ -155,6 +155,11 @@ func (s *Server) handlePutCountry(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, err)
 		return
 	}
+	if today := terms.FromTime(s.now()); in.AsOf.After(today) {
+		// A future "read on" date would keep a stale rating from ever being flagged.
+		writeError(w, http.StatusBadRequest, fmt.Errorf("the date you read the rating, %s, is after today (%s)", in.AsOf, today))
+		return
+	}
 	var res terms.PutResult
 	if err := s.store.Write(func(b *terms.Book) error {
 		var err error

@@ -140,7 +140,11 @@ func TestCountryDuplicateRefusedAndOldMemosNamed(t *testing.T) {
 
 func TestDamagedDataFileIsRefused(t *testing.T) {
 	dir := t.TempDir()
-	for name, content := range map[string]string{"empty.json": "", "cut.json": `{"countries":[{"code":"DE"`, "bad.json": `{"policy":{"countryCeiling":["cash"]}}`} {
+	for name, content := range map[string]string{"empty.json": "", "cut.json": `{"countries":[{"code":"DE"`, "bad.json": `{"policy":{"countryCeiling":["cash"]}}`,
+		// a strict policy with one damaged figure must not open as the looser default
+		"policy.json": `{"policy":{"countryCeiling":["advance","advance","advance","advance","advance","advance","advance","advance","advance"],"repeatOrders":3,"partAdvanceBP":3000,"staleDays":0}}`,
+		// a rating out of range used to crash every assessment of that country
+		"rating.json": `{"countries":[{"code":"AE","name":"United Arab Emirates","rated":true,"rating":9,"source":"x","asOf":"2026-12-01"}]}`} {
 		path := filepath.Join(dir, name)
 		if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
 			t.Fatal(err)
@@ -148,6 +152,18 @@ func TestDamagedDataFileIsRefused(t *testing.T) {
 		if _, err := OpenStore(path); err == nil {
 			t.Errorf("%s opened without complaint", name)
 		}
+	}
+}
+
+// A rating "read on" a future date (a typed 2027 for 2026) would never be flagged as stale.
+func TestFutureRatingDateIsRefused(t *testing.T) {
+	s := newTestServer(t, filepath.Join(t.TempDir(), "d.json"))
+	future := strings.Replace(germanyJSON, "2026-12-01", "2027-12-01", 1)
+	if code, out := call(t, s, "PUT", "/api/country", future); code != 400 {
+		t.Fatalf("future as-of date answered %d %v", code, out)
+	}
+	if code, out := call(t, s, "PUT", "/api/country", strings.Replace(germanyJSON, "2026-12-01", "2026-12-29", 1)); code != 200 {
+		t.Fatalf("today's date refused: %d %v", code, out)
 	}
 }
 

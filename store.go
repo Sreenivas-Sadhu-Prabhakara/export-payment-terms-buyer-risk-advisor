@@ -52,6 +52,15 @@ func OpenStore(path string) (*Store, error) {
 	if err := json.Unmarshal(raw, loaded); err != nil {
 		return nil, fmt.Errorf("the data file %s is not valid JSON: %w", absolute, err)
 	}
+	// Refuse, rather than reset to the looser default or crash on a rating out of range.
+	if err := loaded.Policy.Validate(); err != nil {
+		return nil, fmt.Errorf("the data file %s holds a policy this tool cannot apply (%v): restore your backup copy", absolute, err)
+	}
+	for _, c := range loaded.Countries {
+		if _, err := c.Clean(); err != nil {
+			return nil, fmt.Errorf("the data file %s has a damaged row for country %q (%v): restore your backup copy", absolute, c.Code, err)
+		}
+	}
 	loaded.Normalise()
 	s.book = loaded
 	return s, nil

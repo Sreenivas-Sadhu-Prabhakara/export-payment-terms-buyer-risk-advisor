@@ -149,10 +149,11 @@ func Assess(d Deal, country *Country, p Policy, today Date) Advice {
 	switch {
 	case d.CreditReport == "adverse":
 		add("Buyer's record", UnconfirmedLC, "The credit report on the buyer is adverse. A letter of credit puts a bank's undertaking in place of the buyer's.", Convention, "")
+	// Before the late-payer case: a late payer with nothing else known must not get looser terms than a stranger.
+	case d.OrdersOnTime == 0 && d.CreditReport == "none":
+		add("Buyer's record", UnconfirmedLC, "No order from this buyer has been paid on time and there is no credit report: nothing shows that they pay.", Convention, "")
 	case d.LateOrDispute:
 		add("Buyer's record", DP, "This buyer has paid late or disputed a payment before. Under D/P the documents, and so the goods, stay with the bank until the buyer pays.", Convention, "")
-	case d.OrdersOnTime == 0 && d.CreditReport == "none":
-		add("Buyer's record", UnconfirmedLC, "A first order from a buyer with no credit report: nothing is known about whether they pay.", Convention, "")
 	case d.OrdersOnTime == 0:
 		add("Buyer's record", DP, "A first order. The credit report is satisfactory, but there is no payment history with you yet.", Convention, "")
 	case d.OrdersOnTime < p.RepeatOrders:

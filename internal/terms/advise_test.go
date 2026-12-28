@@ -127,7 +127,9 @@ func TestBuyerRecordCeilings(t *testing.T) {
 		want                 Method
 	}{
 		{"0", "none", "no", UnconfirmedLC},
+		{"0", "none", "yes", UnconfirmedLC}, // a known late payer, nothing else known: never looser than a stranger
 		{"0", "satisfactory", "no", DP},
+		{"0", "satisfactory", "yes", DP},
 		{"2", "none", "no", DA},
 		{"3", "none", "no", OpenAccount},
 		{"9", "satisfactory", "yes", DP},
